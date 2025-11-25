@@ -11,21 +11,14 @@ class CreateCompaniesTable extends Migration
      *
      * @return void
      */
-    public function up()
-    {
-        Schema::create('companies', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('companies');
-    }
+   public function up(): void
+{
+    Schema::create('companies', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->unsignedBigInteger('owner_id')->nullable();
+        $table->enum('status', ['active', 'inactive'])->default('active');
+        $table->timestamps();
+    });
+}
 }
